@@ -1,0 +1,404 @@
+/* Detail.vue 样式 —— 行程规划详情页 */
+
+.detail {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 32px;
+}
+
+/* ========== 规划信息卡片 ========== */
+.info-card {
+  margin: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.info-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f6fa;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 14px;
+  color: #969799;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #323233;
+}
+
+/* ========== 加载动画 ========== */
+.loading-section {
+  margin: 40px 16px 0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 48px 20px 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.loading-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.flight-path {
+  position: relative;
+  width: 200px;
+  height: 120px;
+  margin-bottom: 28px;
+}
+
+.flight-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.route-line {
+  stroke-dashoffset: 0;
+  animation: dash-flow 2s linear infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -80;
+  }
+}
+
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 22px;
+  line-height: 1;
+  /* 飞机沿航线飞行的动画路径 */
+  offset-path: path('M 18 88 Q 58 8 98 48 Q 138 88 178 28');
+  offset-rotate: auto 50deg;
+  animation: fly-plane 3.5s ease-in-out infinite;
+}
+
+@keyframes fly-plane {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.loading-tips {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.loading-text {
+  font-size: 15px;
+  color: #323233;
+  font-weight: 500;
+  min-height: 24px;
+  transition: opacity 0.3s;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c8c9cc;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.dots span.active {
+  background: #3b82f6;
+  transform: scale(1.25);
+}
+
+.city-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, #eff6ff, #eef2ff);
+  border-radius: 999px;
+  font-size: 13px;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+/* ========== 每日行程卡片 ========== */
+.day-card {
+  margin: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0;
+}
+
+.day-header:active {
+  opacity: 0.7;
+}
+
+.day-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-badge {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.day-date {
+  font-size: 14px;
+  color: #969799;
+}
+
+.day-toggle-icon {
+  font-size: 16px;
+  color: #969799;
+  transition: transform 0.3s ease;
+}
+
+.day-toggle-icon.is-expanded {
+  transform: rotate(180deg);
+}
+
+.day-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s ease, opacity 0.3s ease;
+}
+
+.day-content.is-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.day-content > .day-content-inner {
+  overflow: hidden;
+  padding-top: 16px;
+}
+
+/* ========== 时间段区块 ========== */
+.time-block {
+  margin-bottom: 18px;
+  padding-left: 12px;
+  border-left: 3px solid #ebedf0;
+}
+
+.time-block:last-child {
+  margin-bottom: 0;
+}
+
+.time-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.time-tag.morning {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.time-tag.afternoon {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.time-tag.evening {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.spot-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.spot-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #969799;
+  margin-bottom: 4px;
+}
+
+.spot-transport {
+  font-size: 12px;
+  color: #3b82f6;
+  margin-bottom: 6px;
+}
+
+.spot-desc {
+  font-size: 13px;
+  color: #646566;
+  line-height: 1.7;
+}
+
+/* ========== 预算卡片 ========== */
+.budget-card {
+  margin: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #646566;
+  border-bottom: 1px solid #f5f6fa;
+}
+
+.budget-amount {
+  font-weight: 500;
+  color: #323233;
+}
+
+.budget-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0 0;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  border-top: 1px solid #ebedf0;
+}
+
+.budget-total-amount {
+  color: #ee0a24;
+  font-size: 18px;
+}
+
+/* ========== 提示卡片 ========== */
+.tips-card {
+  margin: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #646566;
+  line-height: 1.7;
+}
+
+.tip-icon {
+  flex-shrink: 0;
+  color: #3b82f6;
+  margin-top: 3px;
+}
+
+/* ========== 注意事项卡片 ========== */
+.warning-card {
+  margin: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.warning-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #646566;
+  line-height: 1.7;
+}
+
+.warning-icon {
+  flex-shrink: 0;
+  color: #ee0a24;
+  margin-top: 3px;
+}
+
+/* ========== 咨询 AI 助手按钮 ========== */
+.ai-assist-bar {
+  padding: 0 16px 24px;
+}
+
+.ai-btn {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #4f7cff, #3b82f6);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ai-btn:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
